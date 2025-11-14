@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Iceland Flipbook</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4.1.0/turn.min.js"></script>
+<style>
+body {background:#777;display:flex;justify-content:center;padding-top:30px;}
+#flipbook {width:900px;height:600px;}
+#flipbook .page {background-color:white;background-size:cover;background-position:center;}
+</style>
+</head>
+<body>
+<div id="flipbook">
+<div class="page" style="background-image:url('page_1.jpg');"></div>
+<div class="page" style="background-image:url('page_2.jpg');"></div>
+<div class="page" style="background-image:url('page_3.jpg');"></div>
+<div class="page" style="background-image:url('page_4.jpg');"></div>
+<div class="page" style="background-image:url('page_5.jpg');"></div>
+<div class="page" style="background-image:url('page_6.jpg');"></div>
+<div class="page" style="background-image:url('page_7.jpg');"></div>
+<div class="page" style="background-image:url('page_8.jpg');"></div>
+<div class="page" style="background-image:url('page_9.jpg');"></div>
+</div>
+<audio id="flipSound">
+<source src="https://www.soundjay.com/paper/sounds/page-flip-4.mp3" type="audio/mpeg">
+</audio>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    $("#flipbook").turn({
+        width: 900,
+        height: 600,
+        autoCenter: true,
+        gradients: true,
+        duration: 800
+    });
+    $("#flipbook").bind("turning", function() {
+        document.getElementById("flipSound").play();
+    });
+});
+</script>
+</body>
+</html>
